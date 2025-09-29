@@ -37,9 +37,9 @@ print("number of months remaining:",months)
 
 # Partie 3 : 
 
-annual_salary = int(input(« Annual Salary : »))
+annual_salary = int(input("Annual Salary : "))
 total_coast = 1000000
-portion_down_payement = 0.25 * total_coast
+portion_down_payment = 0.25 * total_coast
 current_savings = 0
 r = 0.04
 months = 36
@@ -55,9 +55,8 @@ def simulate(rate):
             salary *= (1 + semi_annual_raise)
     return saving
 
-
-if simulate(1.0) < portion_down_payement - 100:
-    print(« It is not possible to pay the down payment in three years. »)
+if simulate(1.0) < portion_down_payment - 100:
+    print("It is not possible to pay the down payment in three years.")
 else:
     low = 0
     high = 10000
@@ -67,16 +66,16 @@ else:
         mid = (low + high) // 2
         rate = mid / 10000
         current_savings = simulate(rate)
-        if abs(current_savings - portion_down_payement) <= 100:
-            print(f »Best savings rate: {rate:.4f} »)
-            print(f »Steps in bisection search: {steps} »)
+        if abs(current_savings - portion_down_payment) <= 100:
+            print(f"Best savings rate: {rate:.4f}")
+            print(f"Steps in bisection search: {steps}")
             break
-        if current_savings < portion_down_payement:
+        if current_savings < portion_down_payment:
             low = mid
         else:
             high = mid
         if high - low <= 1:
             rate = high / 10000
-            print(f »Best savings rate: {rate:.4f} »)
-            print(f »Steps in bisection search: {steps} »)
+            print(f"Best savings rate: {rate:.4f}")
+            print(f"Steps in bisection search: {steps}")
             break
